@@ -67,7 +67,7 @@ Posterior mean is `(alpha_i + n_i) / sum(alpha + n)`.
 * **Return type:**
   [`Estimator`](typola.estimators.base.html.md#typola.estimators.base.Estimator)
 
-### typola.estimators.empirical_bayes(global_counts, , strength=1.0)
+### typola.estimators.empirical_bayes(global_counts, `*`, strength=1.0)
 
 Smooth local counts toward a global empirical distribution.
 
@@ -107,7 +107,7 @@ Jeffreys prior: symmetric Dirichlet with alpha_i = 0.5 for all i.
 * **Return type:**
   [`Estimator`](typola.estimators.base.html.md#typola.estimators.base.Estimator)
 
-### typola.estimators.kl_divergence(p, q, , eps=1e-12)
+### typola.estimators.kl_divergence(p, q, `*`, eps=1e-12)
 
 KL(p || q) between two probability vectors.
 
@@ -125,7 +125,7 @@ alpha=0      → MLE (but prefer `mle()` for clarity)
 * **Return type:**
   [`Estimator`](typola.estimators.base.html.md#typola.estimators.base.Estimator)
 
-### typola.estimators.log_likelihood(p, counts, , eps=1e-12)
+### typola.estimators.log_likelihood(p, counts, `*`, eps=1e-12)
 
 Log-likelihood of multinomial counts under distribution p.
 

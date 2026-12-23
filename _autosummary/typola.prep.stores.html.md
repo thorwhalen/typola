@@ -13,7 +13,7 @@ other dol-based pipelines.
 |------------------------------------------------------------------------------------------------|----------------------------------------------------------------------|
 | [`TypologyStore`](#typola.prep.stores.TypologyStore)(\*[, local_paths])              | Lazy read-only mapping from source name → Typology.                  |
 
-### *class* typola.prep.stores.CountsStore(typology, , condition=None, drop_missing=True)
+### *class* typola.prep.stores.CountsStore(typology, `*`, condition=None, drop_missing=True)
 
 Bases: [`Mapping`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), `Series`]
 
@@ -22,7 +22,7 @@ Read-only mapping: parameter_id → count Series (for one typology).
 Useful when you want to iterate over all parameters, or feed counts into
 a batch estimator comparison.
 
-### *class* typola.prep.stores.TypologyStore(, local_paths=None)
+### *class* typola.prep.stores.TypologyStore(`*`, local_paths=None)
 
 Bases: [`Mapping`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Typology`](typola.prep.canonical.html.md#typola.prep.canonical.Typology)]
 

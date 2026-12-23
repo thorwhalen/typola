@@ -7,7 +7,7 @@ Conditional distribution: P(target parameter | given parameter).
 | [`Conditional`](#typola.models.conditional.Conditional)(typology, target, given, \*[, ...])   | CPT for P(target | given), over languages of the typology.   |
 |----------------------------------------------------------------------------------------------------|--------------------------------------------------------------|
 
-### *class* typola.models.conditional.Conditional(typology, target, given, , condition=None, parameter_conditions=None, estimator=None, drop_missing=True)
+### *class* typola.models.conditional.Conditional(typology, target, given, `*`, condition=None, parameter_conditions=None, estimator=None, drop_missing=True)
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
@@ -38,7 +38,7 @@ CPT as a DataFrame (rows = given code, cols = target code).
 * **Return type:**
   `DataFrame`
 
-#### mutual_information(, base=2.0)
+#### mutual_information(`*`, base=2.0)
 
 Pointwise MI I(target; given) in bits.
 

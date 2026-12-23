@@ -7,7 +7,7 @@ Marginal distribution over a parameter’s support, under a condition.
 | [`Marginal`](#typola.models.marginal.Marginal)(typology, parameter, \*[, ...])   | Build a `Distribution` over one parameter's values.   |
 |---------------------------------------------------------------------------------------------|-------------------------------------------------------|
 
-### *class* typola.models.marginal.Marginal(typology, parameter, , condition=None, parameter_conditions=None, estimator=None, drop_missing=True)
+### *class* typola.models.marginal.Marginal(typology, parameter, `*`, condition=None, parameter_conditions=None, estimator=None, drop_missing=True)
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 

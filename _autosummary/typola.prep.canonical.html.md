@@ -78,7 +78,7 @@ Series mapping Code_ID → human-readable name for a parameter.
 * **Return type:**
   `Series`
 
-#### counts(parameter, , condition=None, parameter_conditions=None, drop_missing=True)
+#### counts(parameter, `*`, condition=None, parameter_conditions=None, drop_missing=True)
 
 Count languages by code for a parameter, optionally conditioned.
 
@@ -96,7 +96,7 @@ included with count 0.
 * **Return type:**
   `Series`
 
-#### filter_languages(condition=None, , parameter_conditions=None)
+#### filter_languages(condition=None, `*`, parameter_conditions=None)
 
 Return Language_IDs matching language-metadata AND parameter-value conditions.
 
@@ -120,7 +120,7 @@ Return Language_IDs matching language-metadata AND parameter-value conditions.
 * **Return type:**
   `Index`
 
-#### joint_counts(param_a, param_b, , condition=None, parameter_conditions=None, drop_missing=True)
+#### joint_counts(param_a, param_b, `*`, condition=None, parameter_conditions=None, drop_missing=True)
 
 Co-occurrence count table for two parameters.
 

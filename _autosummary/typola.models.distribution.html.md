@@ -48,14 +48,14 @@ Freeform: parameter id, condition, source, etc.
 * **Type:**
   [*dict*](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
-#### entropy(, base=2.0)
+#### entropy(`*`, base=2.0)
 
 Shannon entropy of the probability vector (default: bits).
 
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
-#### kl_divergence(other, , eps=1e-12)
+#### kl_divergence(other, `*`, eps=1e-12)
 
 KL(self || other), requires compatible supports.
 
@@ -66,7 +66,7 @@ KL(self || other), requires compatible supports.
 
 Return the label of the most probable support element.
 
-#### normalized_entropy(, base=2.0)
+#### normalized_entropy(`*`, base=2.0)
 
 Entropy / log(K): 1 = uniform, 0 = point mass.
 

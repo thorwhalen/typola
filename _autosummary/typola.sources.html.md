@@ -69,9 +69,12 @@ that wrap everything in a single dir named after the release).
 * **Type:**
   [*int*](https://docs.python.org/3/builtins/functions.html#int)
 
-#### download(, force=False, verbose=True)
+#### download(`*`, force=False, verbose=True)
 
 Download & extract the source archive. Returns the extraction root.
+
+The archive is extracted beside its final place and moved there when it is
+complete, so a download that fails leaves the cache as it was.
 
 * **Return type:**
   [`Path`](https://docs.python.org/3/library/pathlib.html#pathlib.Path)

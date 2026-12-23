@@ -19,7 +19,7 @@ List sources known to the registry.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
-### typola.prep.loaders.load(name_or_spec, , local_path=None, download_if_missing=True, verbose=True)
+### typola.prep.loaders.load(name_or_spec, `*`, local_path=None, download_if_missing=True, verbose=True)
 
 Load a typology by name.
 
@@ -32,7 +32,7 @@ Load a typology by name.
 * **Return type:**
   [`Typology`](typola.prep.canonical.html.md#typola.prep.canonical.Typology)
 
-### typola.prep.loaders.load_from_cldf_dir(path, , name=None, citation='')
+### typola.prep.loaders.load_from_cldf_dir(path, `*`, name=None, citation='')
 
 Alias: load a typology from a local CLDF directory with no download.
 

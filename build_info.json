@@ -1,36 +1,36 @@
 {
   "schema_version": 1,
-  "built_at": "2026-11-23T05:37:54Z",
+  "built_at": "2026-12-23T17:39:17Z",
   "package": {
     "name": "typola",
-    "version": "0.1.9",
+    "version": "0.1.10",
     "display_name": "typola",
     "source": "pyproject.toml"
   },
   "git": {
     "available": true,
-    "commit": "8ed1b774544acaf471d3dd8d0cde14c1c6a36a59",
-    "short_commit": "8ed1b77",
+    "commit": "45c6f4e858c50893e513d11ccab605197fed886b",
+    "short_commit": "45c6f4e",
     "branch": "main",
     "tags": [],
     "dirty": false,
     "remote_url": "https://github.com/thorwhalen/typola",
-    "commit_url": "https://github.com/thorwhalen/typola/commit/8ed1b774544acaf471d3dd8d0cde14c1c6a36a59",
+    "commit_url": "https://github.com/thorwhalen/typola/commit/45c6f4e858c50893e513d11ccab605197fed886b",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "thorwhalen/typola",
-    "sha": "8ed1b774544acaf471d3dd8d0cde14c1c6a36a59",
+    "sha": "45c6f4e858c50893e513d11ccab605197fed886b",
     "sha_in_history": true,
     "ref": "refs/heads/main",
     "ref_name": "main",
-    "run_id": "45118796834",
-    "run_url": "https://github.com/thorwhalen/typola/actions/runs/45118796834",
+    "run_id": "51396463644",
+    "run_url": "https://github.com/thorwhalen/typola/actions/runs/51396463644",
     "server_url": "https://github.com"
   },
   "tools": {
-    "epythet": "0.2.23",
+    "epythet": "0.2.32",
     "sphinx": "9.1.1",
     "docutils": "0.22.4",
     "python": "3.12.16"
@@ -60,16 +60,16 @@
   },
   "pypi": {
     "checked": true,
-    "latest": "0.1.10",
+    "latest": "0.1.11",
     "relation": "behind",
     "error": null
   },
-  "reproduce": "git clone https://github.com/thorwhalen/typola && cd typola\ngit checkout 8ed1b774544acaf471d3dd8d0cde14c1c6a36a59\npip install \"epythet==0.2.23\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/thorwhalen/typola && cd typola\ngit checkout 45c6f4e858c50893e513d11ccab605197fed886b\npip install \"epythet==0.2.32\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
     "aligned": false,
     "notes": [
-      "The documented version (0.1.9) is behind the latest release on PyPI (0.1.10): `pip install typola` gives newer code than these docs describe."
+      "The documented version (0.1.10) is behind the latest release on PyPI (0.1.11): `pip install typola` gives newer code than these docs describe."
     ]
   }
 }

@@ -19,7 +19,7 @@ so it stays light and portable.
 | [`read_cldf_structure_dataset`](#typola.prep.cldf.read_cldf_structure_dataset)(path, \*[, name, ...])   | Load a CLDF StructureDataset directory into a `Typology`.   |
 |-------------------------------------------------------------------------------------------------------|-------------------------------------------------------------|
 
-### typola.prep.cldf.read_cldf_structure_dataset(path, , name=None, citation='')
+### typola.prep.cldf.read_cldf_structure_dataset(path, `*`, name=None, citation='')
 
 Load a CLDF StructureDataset directory into a `Typology`.
 

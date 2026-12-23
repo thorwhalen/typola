@@ -36,7 +36,7 @@ dist.to_frame()                           # DataFrame of (code, name, prob)
 | [`Conditional`](#typola.Conditional)(typology, target, given, \*[, ...])     | CPT for P(target | given), over languages of the typology. |
 | [`Marginal`](#typola.Marginal)(typology, parameter, \*[, ...])            | Build a `Distribution` over one parameter's values.        |
 
-### *class* typola.Conditional(typology, target, given, , condition=None, parameter_conditions=None, estimator=None, drop_missing=True)
+### *class* typola.Conditional(typology, target, given, `*`, condition=None, parameter_conditions=None, estimator=None, drop_missing=True)
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
@@ -67,7 +67,7 @@ CPT as a DataFrame (rows = given code, cols = target code).
 * **Return type:**
   `DataFrame`
 
-#### mutual_information(, base=2.0)
+#### mutual_information(`*`, base=2.0)
 
 Pointwise MI I(target; given) in bits.
 
@@ -85,7 +85,7 @@ Distribution over target values given `given_value`.
 * **Return type:**
   [`Distribution`](typola.models.distribution.html.md#typola.models.distribution.Distribution)
 
-### *class* typola.Marginal(typology, parameter, , condition=None, parameter_conditions=None, estimator=None, drop_missing=True)
+### *class* typola.Marginal(typology, parameter, `*`, condition=None, parameter_conditions=None, estimator=None, drop_missing=True)
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
@@ -177,7 +177,7 @@ Series mapping Code_ID → human-readable name for a parameter.
 * **Return type:**
   `Series`
 
-#### counts(parameter, , condition=None, parameter_conditions=None, drop_missing=True)
+#### counts(parameter, `*`, condition=None, parameter_conditions=None, drop_missing=True)
 
 Count languages by code for a parameter, optionally conditioned.
 
@@ -195,7 +195,7 @@ included with count 0.
 * **Return type:**
   `Series`
 
-#### filter_languages(condition=None, , parameter_conditions=None)
+#### filter_languages(condition=None, `*`, parameter_conditions=None)
 
 Return Language_IDs matching language-metadata AND parameter-value conditions.
 
@@ -219,7 +219,7 @@ Return Language_IDs matching language-metadata AND parameter-value conditions.
 * **Return type:**
   `Index`
 
-#### joint_counts(param_a, param_b, , condition=None, parameter_conditions=None, drop_missing=True)
+#### joint_counts(param_a, param_b, `*`, condition=None, parameter_conditions=None, drop_missing=True)
 
 Co-occurrence count table for two parameters.
 
@@ -249,7 +249,7 @@ Return the values DataFrame filtered to a single parameter.
 * **Return type:**
   `DataFrame`
 
-### typola.load(name_or_spec, , local_path=None, download_if_missing=True, verbose=True)
+### typola.load(name_or_spec, `*`, local_path=None, download_if_missing=True, verbose=True)
 
 Load a typology by name.
 
@@ -262,14 +262,14 @@ Load a typology by name.
 * **Return type:**
   [`Typology`](typola.prep.canonical.html.md#typola.prep.canonical.Typology)
 
-### typola.load_from_cldf_dir(path, , name=None, citation='')
+### typola.load_from_cldf_dir(path, `*`, name=None, citation='')
 
 Alias: load a typology from a local CLDF directory with no download.
 
 * **Return type:**
   [`Typology`](typola.prep.canonical.html.md#typola.prep.canonical.Typology)
 
-### typola.query(typology, target, , given=None, given_value=None, condition=None, parameter_conditions=None, estimator=None, drop_missing=True)
+### typola.query(typology, target, `*`, given=None, given_value=None, condition=None, parameter_conditions=None, estimator=None, drop_missing=True)
 
 Ask a probabilistic question about the typology.
 

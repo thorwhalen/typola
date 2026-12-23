@@ -44,14 +44,14 @@ Returns a dict of metrics:
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
-### typola.estimators.base.kl_divergence(p, q, , eps=1e-12)
+### typola.estimators.base.kl_divergence(p, q, `*`, eps=1e-12)
 
 KL(p || q) between two probability vectors.
 
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
-### typola.estimators.base.log_likelihood(p, counts, , eps=1e-12)
+### typola.estimators.base.log_likelihood(p, counts, `*`, eps=1e-12)
 
 Log-likelihood of multinomial counts under distribution p.
 

@@ -22,7 +22,7 @@ tool you like.
 | [`Typology`](#typola.prep.Typology)(name, languages, parameters, codes, ...) | A categorical typology dataset in canonical form.                    |
 | [`TypologyStore`](#typola.prep.TypologyStore)(\*[, local_paths])                  | Lazy read-only mapping from source name → Typology.                  |
 
-### *class* typola.prep.CountsStore(typology, , condition=None, drop_missing=True)
+### *class* typola.prep.CountsStore(typology, `*`, condition=None, drop_missing=True)
 
 Bases: [`Mapping`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), `Series`]
 
@@ -98,7 +98,7 @@ Series mapping Code_ID → human-readable name for a parameter.
 * **Return type:**
   `Series`
 
-#### counts(parameter, , condition=None, parameter_conditions=None, drop_missing=True)
+#### counts(parameter, `*`, condition=None, parameter_conditions=None, drop_missing=True)
 
 Count languages by code for a parameter, optionally conditioned.
 
@@ -116,7 +116,7 @@ included with count 0.
 * **Return type:**
   `Series`
 
-#### filter_languages(condition=None, , parameter_conditions=None)
+#### filter_languages(condition=None, `*`, parameter_conditions=None)
 
 Return Language_IDs matching language-metadata AND parameter-value conditions.
 
@@ -140,7 +140,7 @@ Return Language_IDs matching language-metadata AND parameter-value conditions.
 * **Return type:**
   `Index`
 
-#### joint_counts(param_a, param_b, , condition=None, parameter_conditions=None, drop_missing=True)
+#### joint_counts(param_a, param_b, `*`, condition=None, parameter_conditions=None, drop_missing=True)
 
 Co-occurrence count table for two parameters.
 
@@ -170,7 +170,7 @@ Return the values DataFrame filtered to a single parameter.
 * **Return type:**
   `DataFrame`
 
-### *class* typola.prep.TypologyStore(, local_paths=None)
+### *class* typola.prep.TypologyStore(`*`, local_paths=None)
 
 Bases: [`Mapping`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Typology`](typola.prep.canonical.html.md#typola.prep.canonical.Typology)]
 
@@ -196,7 +196,7 @@ List sources known to the registry.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
-### typola.prep.load(name_or_spec, , local_path=None, download_if_missing=True, verbose=True)
+### typola.prep.load(name_or_spec, `*`, local_path=None, download_if_missing=True, verbose=True)
 
 Load a typology by name.
 
@@ -209,14 +209,14 @@ Load a typology by name.
 * **Return type:**
   [`Typology`](typola.prep.canonical.html.md#typola.prep.canonical.Typology)
 
-### typola.prep.load_from_cldf_dir(path, , name=None, citation='')
+### typola.prep.load_from_cldf_dir(path, `*`, name=None, citation='')
 
 Alias: load a typology from a local CLDF directory with no download.
 
 * **Return type:**
   [`Typology`](typola.prep.canonical.html.md#typola.prep.canonical.Typology)
 
-### typola.prep.read_cldf_structure_dataset(path, , name=None, citation='')
+### typola.prep.read_cldf_structure_dataset(path, `*`, name=None, citation='')
 
 Load a CLDF StructureDataset directory into a `Typology`.
 

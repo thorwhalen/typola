@@ -44,7 +44,7 @@ Posterior mean is `(alpha_i + n_i) / sum(alpha + n)`.
 * **Return type:**
   [`Estimator`](typola.estimators.base.html.md#typola.estimators.base.Estimator)
 
-### typola.estimators.smoothing.empirical_bayes(global_counts, , strength=1.0)
+### typola.estimators.smoothing.empirical_bayes(global_counts, `*`, strength=1.0)
 
 Smooth local counts toward a global empirical distribution.
 

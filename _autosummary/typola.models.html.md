@@ -18,7 +18,7 @@ Probabilistic models over a `Typology`.
 | [`Distribution`](#typola.models.Distribution)(probabilities, counts[, ...])        | A categorical probability distribution with provenance.      |
 | [`Marginal`](#typola.models.Marginal)(typology, parameter, \*[, ...])          | Build a `Distribution` over one parameter's values.          |
 
-### *class* typola.models.Conditional(typology, target, given, , condition=None, parameter_conditions=None, estimator=None, drop_missing=True)
+### *class* typola.models.Conditional(typology, target, given, `*`, condition=None, parameter_conditions=None, estimator=None, drop_missing=True)
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
@@ -49,7 +49,7 @@ CPT as a DataFrame (rows = given code, cols = target code).
 * **Return type:**
   `DataFrame`
 
-#### mutual_information(, base=2.0)
+#### mutual_information(`*`, base=2.0)
 
 Pointwise MI I(target; given) in bits.
 
@@ -108,14 +108,14 @@ Freeform: parameter id, condition, source, etc.
 * **Type:**
   [*dict*](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
-#### entropy(, base=2.0)
+#### entropy(`*`, base=2.0)
 
 Shannon entropy of the probability vector (default: bits).
 
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
-#### kl_divergence(other, , eps=1e-12)
+#### kl_divergence(other, `*`, eps=1e-12)
 
 KL(self || other), requires compatible supports.
 
@@ -126,7 +126,7 @@ KL(self || other), requires compatible supports.
 
 Return the label of the most probable support element.
 
-#### normalized_entropy(, base=2.0)
+#### normalized_entropy(`*`, base=2.0)
 
 Entropy / log(K): 1 = uniform, 0 = point mass.
 
@@ -154,7 +154,7 @@ Return the k most probable outcomes as a DataFrame.
 * **Return type:**
   `DataFrame`
 
-### *class* typola.models.Marginal(typology, parameter, , condition=None, parameter_conditions=None, estimator=None, drop_missing=True)
+### *class* typola.models.Marginal(typology, parameter, `*`, condition=None, parameter_conditions=None, estimator=None, drop_missing=True)
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
