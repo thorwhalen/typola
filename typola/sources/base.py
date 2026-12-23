@@ -60,6 +60,20 @@ class SourceSpec:
         extracted = self._extracted_root()
         return extracted.is_dir() and any(extracted.iterdir())
 
+    def _put_in_place(self, complete: Path, *, replaced: Path) -> None:
+        """Move ``complete`` to where the dataset goes, and what is there to ``replaced``"""
+        extract_to = self._extracted_root()
+        if extract_to.exists():
+            extract_to.rename(replaced)
+        try:
+            complete.rename(extract_to)
+        except OSError:
+            if self.is_cached():  # another process has put its copy there meanwhile
+                return
+            if replaced.exists():
+                replaced.rename(extract_to)
+            raise
+
     def download(self, *, force: bool = False, verbose: bool = True) -> Path:
         """Download & extract the source archive. Returns the extraction root.
 
@@ -91,9 +105,8 @@ class SourceSpec:
             if self.strip_components > 0 and len(entries) == 1 and entries[0].is_dir():
                 complete = entries[0]
 
-            if extract_to.exists():
-                extract_to.rename(Path(partial) / "replaced")
-            complete.rename(extract_to)
+            if force or not self.is_cached():  # (another process may have been faster)
+                self._put_in_place(complete, replaced=Path(partial) / "replaced")
 
         if verbose:
             print(f"[typola] {self.name}: ready at {extract_to}")

@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import io
 import zipfile
+from pathlib import Path
 
 import pytest
 
@@ -69,8 +70,9 @@ def test_a_failed_download_can_be_tried_again(spec, monkeypatch, failure):
     with pytest.raises(FileNotFoundError, match="not cached"):
         load(spec, download_if_missing=False)
 
+    data_dir = str(spec.cache_root().parent.parent)
     monkeypatch.undo()
-    monkeypatch.setenv("TYPOLA_DATA_DIR", str(spec.cache_root().parent.parent))
+    monkeypatch.setenv("TYPOLA_DATA_DIR", data_dir)
     _answer(monkeypatch, _archive())
     assert len(load(spec, verbose=False).languages) == 2
     assert all(name.startswith("_extracted") for name in _files(spec))
@@ -97,6 +99,39 @@ def test_a_forced_download_replaces_the_cache_only_when_it_works(spec, monkeypat
     _answer(monkeypatch, _archive("toy-1.1/new/"))
     spec.download(force=True, verbose=False)
     assert len(_files(spec)) == len(files) and _files(spec) != files
+
+
+def test_a_forced_download_that_cannot_be_put_in_place_keeps_the_cache(
+    spec, monkeypatch
+):
+    _answer(monkeypatch, _archive())
+    spec.download(verbose=False)
+    files = _files(spec)
+    rename = Path.rename
+
+    def refuse_new(self, target):
+        if self.name == "toy-1.1":
+            raise PermissionError("a file is open")
+        return rename(self, target)
+
+    monkeypatch.setattr(Path, "rename", refuse_new)
+    _answer(monkeypatch, _archive("toy-1.1/"))
+    with pytest.raises(PermissionError):
+        spec.download(force=True, verbose=False)
+    assert _files(spec) == files
+
+
+def test_a_dataset_that_another_process_put_there_meanwhile_is_kept(spec, monkeypatch):
+    theirs = spec.cache_root() / "_extracted" / "theirs.csv"
+
+    def slow(url):
+        theirs.parent.mkdir(parents=True)
+        theirs.write_text("ID")
+        return _archive()
+
+    monkeypatch.setattr(base, "_http_get_bytes", slow)
+    spec.download(verbose=False)
+    assert _files(spec) == [str(theirs.relative_to(spec.cache_root()))]
 
 
 @pytest.mark.parametrize(
