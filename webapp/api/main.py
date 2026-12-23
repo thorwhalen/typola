@@ -12,6 +12,7 @@ Or from a script::
 from __future__ import annotations
 
 import os
+from collections.abc import Mapping
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -75,6 +76,18 @@ def _resolve_estimator(spec: EstimatorSpec, typology_name: str, target: str):
         strength = spec.params.get("strength", 1.0)
         return est_factory.empirical_bayes(global_counts, strength=strength)
     return build_estimator(spec)
+
+
+def _jsonable(value):
+    """``value`` with the arrays it holds (such as global counts) as lists.
+
+    >>> import numpy as np
+    >>> _jsonable({"global_counts": np.array([1.0, 2.0]), "strength": 1.0})
+    {'global_counts': [1.0, 2.0], 'strength': 1.0}
+    """
+    if isinstance(value, Mapping):
+        return {k: _jsonable(v) for k, v in value.items()}
+    return value.tolist() if hasattr(value, "tolist") else value
 
 
 def _estimator_label(spec: EstimatorSpec) -> str:
@@ -248,7 +261,7 @@ def do_query(req: QueryRequest) -> QueryResult:
             mutual_information_bits=cpt.mutual_information(),
             n_observations=int(count_ordered.values.sum()),
             estimator_name=cpt.estimator.name,
-            estimator_params=dict(cpt.estimator.params),
+            estimator_params=_jsonable(cpt.estimator.params),
             condition=cpt.condition,
             parameter_conditions=cpt.parameter_conditions,
         )
@@ -287,7 +300,7 @@ def do_query(req: QueryRequest) -> QueryResult:
         if labels is not None
         else str(dist.mode()),
         estimator_name=dist.estimator_name,
-        estimator_params=dist.metadata.get("estimator_params", {}),
+        estimator_params=_jsonable(dist.metadata.get("estimator_params", {})),
         condition=dist.metadata.get("condition", {}) or {},
         parameter_conditions=dist.metadata.get("parameter_conditions", {}) or {},
     )

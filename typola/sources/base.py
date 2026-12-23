@@ -8,8 +8,8 @@ from __future__ import annotations
 
 import hashlib
 import io
-import shutil
 import tarfile
+import tempfile
 import zipfile
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -52,20 +52,39 @@ class SourceSpec:
     def cache_root(self) -> Path:
         return data_dir.cache_dir() / self.name
 
+    def _extracted_root(self) -> Path:
+        """Where the dataset is, once it is downloaded and extracted completely."""
+        return self.cache_root() / "_extracted"
+
     def is_cached(self) -> bool:
-        return self.cache_root().exists() and any(self.cache_root().iterdir())
+        extracted = self._extracted_root()
+        return extracted.is_dir() and any(extracted.iterdir())
+
+    def _put_in_place(self, complete: Path, *, replaced: Path) -> None:
+        """Move ``complete`` to where the dataset goes, and what is there to ``replaced``"""
+        extract_to = self._extracted_root()
+        if extract_to.exists():
+            extract_to.rename(replaced)
+        try:
+            complete.rename(extract_to)
+        except OSError:
+            if self.is_cached():  # another process has put its copy there meanwhile
+                return
+            if replaced.exists():
+                replaced.rename(extract_to)
+            raise
 
     def download(self, *, force: bool = False, verbose: bool = True) -> Path:
-        """Download & extract the source archive. Returns the extraction root."""
+        """Download & extract the source archive. Returns the extraction root.
+
+        The archive is extracted beside its final place and moved there when it is
+        complete, so a download that fails leaves the cache as it was.
+        """
         root = self.cache_root()
-        if root.exists() and not force:
+        if self.is_cached() and not force:
             if verbose:
                 print(f"[typola] {self.name}: already cached at {root}")
             return root
-        if force and root.exists():
-            shutil.rmtree(root)
-        root.mkdir(parents=True, exist_ok=True)
-
         archive_type = self._detect_archive_type()
         if verbose:
             print(f"[typola] {self.name}: downloading {self.url} ...")
@@ -74,18 +93,20 @@ class SourceSpec:
             size_mb = len(data) / (1024 * 1024)
             print(f"[typola] {self.name}: got {size_mb:.1f} MB, extracting...")
 
-        extract_to = root / "_extracted"
-        extract_to.mkdir(exist_ok=True)
-        _extract(data, archive_type, extract_to)
+        root.mkdir(parents=True, exist_ok=True)
+        extract_to = self._extracted_root()
+        with tempfile.TemporaryDirectory(dir=root, prefix=".partial-") as partial:
+            complete = Path(partial) / "archive"
+            complete.mkdir()
+            _extract(data, archive_type, complete)
 
-        # optionally unwrap top-level directory
-        entries = [p for p in extract_to.iterdir() if not p.name.startswith(".")]
-        if self.strip_components > 0 and len(entries) == 1 and entries[0].is_dir():
-            # move children up
-            inner = entries[0]
-            for child in inner.iterdir():
-                shutil.move(str(child), str(extract_to / child.name))
-            shutil.rmtree(inner)
+            # optionally unwrap top-level directory
+            entries = [p for p in complete.iterdir() if not p.name.startswith(".")]
+            if self.strip_components > 0 and len(entries) == 1 and entries[0].is_dir():
+                complete = entries[0]
+
+            if force or not self.is_cached():  # (another process may have been faster)
+                self._put_in_place(complete, replaced=Path(partial) / "replaced")
 
         if verbose:
             print(f"[typola] {self.name}: ready at {extract_to}")
