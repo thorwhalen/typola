@@ -55,7 +55,7 @@ def load(
             )
         spec.download(verbose=verbose)
 
-    root = spec.cache_root() / "_extracted"
+    root = spec._extracted_root()
     return read_cldf_structure_dataset(root, name=spec.name, citation=spec.citation)
 
 
